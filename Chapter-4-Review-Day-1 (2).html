@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 Review | Day 1</title>
+<style>
+:root {font: 16px/1.45 system-ui,sans-serif; color:#162532; background:#edf3f5; --blue:#164968; --ink:#162532; --border:#b8c7ce}
+* {box-sizing:border-box}
+body {margin:0;padding:24px 14px}
+main {max-width:760px;margin:auto;background:#fff;border:1px solid #d3dee3;border-radius:14px;padding:clamp(16px,4vw,34px)}
+header {border-bottom:2px solid var(--blue);padding-bottom:14px;margin-bottom:20px}
+h1,h2,h3,p {margin:0 0 .6em}
+h1 {font-size:clamp(1.53rem,5vw,2.05rem);line-height:1.15}
+h2 {font-size:1.23rem}
+h3 {font-size:1.02rem}
+.subtitle,.topic {color:var(--blue);font-weight:650}
+.subtitle {margin:0}
+#progress {width:100%;accent-color:var(--blue)}
+#counter {margin:0;font-size:.93rem}
+form, .steps {display:grid;gap:10px}
+label {display:grid;gap:4px;font-weight:600}
+input {border:1px solid #7a929e;border-radius:6px;font:inherit;padding:6px 9px;width:min(100%,340px)}
+button,.submit-link {width:fit-content;border:0;border-radius:7px;background:var(--blue);color:white;font:inherit;font-weight:650;padding:8px 13px;cursor:pointer;text-decoration:none}
+button:hover,.submit-link:hover {background:#0d374e}
+button.secondary {background:#465c68}
+:is(button,a,input):focus-visible {outline:3px solid #bd6313;outline-offset:3px}
+button[disabled] {opacity:.6;cursor:default}
+#start button,#report button {margin-top:.5em}
+.status {min-height:1.4em;margin:0}
+.hint {color:#873d07}
+.success {color:#176136}
+#prompt {font-size:1.13rem}
+.step {border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+.step + .step {margin-top:6px}
+svg {width:min(100%,320px);height:auto;display:block;margin:2px 0 10px;overflow:visible}
+svg.interactive {cursor:crosshair;touch-action:manipulation}
+.coords {display:grid;grid-template-columns:repeat(4,minmax(45px,85px));gap:8px}
+.plot-buttons {display:flex;gap:8px;flex-wrap:wrap}
+.choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choice {min-width:0;border:1px solid var(--border);border-radius:7px;padding:6px;font-weight:650;text-align:center}
+.choice input {width:auto;margin:0 auto}
+.choice svg {margin:0 auto}
+.choice:has(input:checked) {outline:2px solid var(--blue)}
+table {border-collapse:collapse;margin:8px 0 12px}
+th,td {border:1px solid var(--border);min-width:48px;padding:4px 12px;text-align:center}
+th {background:#edf3f5}
+#report td:nth-child(2) {text-align:left}
+#report .summary {overflow:auto}
+#next {margin-top:10px}
+[hidden] {display:none!important}
+#print-sheet {display:none}
+body.print-mode #interactive {display:none}
+body.print-mode #print-sheet {display:block}
+@page {size:Letter;margin:.51in .56in .48in}
+@media print {
+  :root {background:#fff;font-size:10pt;line-height:1.3}
+  body {padding:0;margin:0}
+  .print-page {break-after:page}
+  .print-page:last-child {break-after:auto}
+  .paper-head {border-bottom:1.4pt solid var(--blue);padding-bottom:6pt;margin-bottom:8pt}
+  .paper-head .subtitle {font-size:8.7pt}
+  .paper-head h1 {font-size:20pt;margin:1pt 0 4pt}
+  .paper-fields {font-size:9pt;margin-top:6pt}
+  .paper-question {break-inside:avoid;border-bottom:.55pt solid #b8c7ce;padding:6pt 0 8pt}
+  .paper-question:last-of-type {border-bottom:0}
+  .paper-question h2 {font-size:10.1pt;line-height:1.3;margin:0 0 3pt}
+  .paper-question svg {width:162pt;margin:3pt 0}
+  .paper-question .cost-grid {width:209pt}
+  .paper-question .choices {grid-template-columns:repeat(3,106pt);gap:10pt;margin:5pt 0 3pt}
+  .paper-question .choice {padding:2pt;border:0;border-radius:0;font-size:9pt}
+  .paper-question .choice svg {width:94pt}
+  .paper-question p {margin:3pt 0 0}
+  .blank {display:inline-block;min-width:92pt;border-bottom:.55pt solid #657783;height:12pt;vertical-align:baseline}
+  .work {height:13pt;border-bottom:.55pt solid #bbc7ce;width:100%;margin-bottom:2pt}
+  .body-row {display:flex;align-items:flex-start;gap:17pt}
+  .body-row .paper-answer {flex:1;min-width:0}
+  .paper-answer p {font-size:9.3pt}
+  .paper-question table {font-size:9pt;margin:5pt 0}
+  .paper-question th,.paper-question td {padding:2pt 7pt;min-width:25pt}
+  .paper-footer {margin-top:6pt;color:#425560;text-align:right;font-size:8pt}
+}
+
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<main id="interactive">
+  <header>
+    <p class="subtitle">Big Ideas Math · Grade 8 · Mr. Nathan Owens</p>
+    <h1>Chapter 4 Review | Day 1</h1>
+    <progress id="progress" value="0" aria-label="Completed questions"></progress>
+    <p id="counter"></p>
+  </header>
+  <form id="start">
+    <p>Complete each step to unlock the next one. Open your class Google Form when the review is complete.</p>
+    <label for="student-name">Student first and last name</label>
+    <input id="student-name" required maxlength="100" autocomplete="off">
+    <label for="student-period">Class period</label>
+    <input id="student-period" required maxlength="30" autocomplete="off">
+    <button type="submit">Start Day 1 Review</button>
+  </form>
+  <section id="quiz" hidden>
+    <p class="topic" id="topic"></p>
+    <h2 id="prompt" tabindex="-1"></h2>
+    <div id="question-visual"></div>
+    <div id="steps"></div>
+    <button id="next" hidden>Next question</button>
+  </section>
+  <section id="report" hidden>
+    <h2 id="report-title" tabindex="-1">Day 1 review complete</h2>
+    <p id="summary"></p>
+    <p>Open your class Google Form and submit it to record your completion.</p>
+    <a class="submit-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf2vZcfNBt3HIBfwtUZYW7Gk6CliwJJeXp5K16uTbn6Ygdx3w/viewform" target="_blank" rel="noopener noreferrer">Submit Day 1 Google Form</a>
+    <div class="summary"><table><thead><tr><th>Question</th><th>Topic</th><th>Checks</th></tr></thead><tbody id="report-rows"></tbody></table></div>
+    <button class="secondary" id="download">Download completion report</button>
+  </section>
+  <p id="announcement" class="sr-only" role="status"></p>
+</main>
+<div id="print-sheet"></div>
+<script>
+const day=1;
+const grid = {x: [-6, 6], y: [-6, 6]};
+const knownGraph = (line, points = []) => ({...grid, line, points});
+const field = (label, answer, hint) => ({label, answer, hint});
+const slope = (answer, hint) => [field("Slope m", answer, hint)];
+const equation = (answer, hint) => [field("Equation (start with y =)", answer, hint)];
+const graph = (line, hint) => ({type:"plot", line, hint});
+const pointsHint = "Keep the same point order in the numerator and denominator. Divide change in y by change in x.";
+const equationHint = "Find m from the two points, then substitute a point into y = mx + b and solve for b.";
+const simplifyHint = "Divide every term by the coefficient of y, including the constant.";
+const standardHint = "Isolate y or find two points that satisfy the original equation. Then plot those points.";
+const choose = (options, answer, m, b) => [
+  {type:"match", options: options.map(line => knownGraph(line)), answer, hint:"Compare where the line crosses the y-axis and how it rises or falls from left to right."},
+  [field("Slope m", m, "In y = mx + b, m is the number multiplying x."),
+   field("y-intercept b", b, "The y-intercept is the value of y when x is zero.")]
+];
+const intercept = (answer) => [field("x-intercept (x-value)", answer, "The graph crosses the x-axis when y = 0.")];
+const plotHint = "Start at the y-intercept and use the slope to find a second grid point.";
+const banks = {
+  1: [
+    {topic:"Slope from two points", prompt:"Find the slope of the line through (−2, 1) and (4, 5). Write your answer in simplest form.", steps:[slope("2/3",pointsHint)]},
+    {topic:"Slope from a graph", prompt:"Read the two marked points. Find the slope of the line in simplest form.", graphic:knownGraph([-2/3,1/3],[[-4,3],[2,-1]]), steps:[slope("-2/3","From the left point to the right point, the graph falls. Use a negative change in y and a positive change in x.")]},
+    {topic:"Slope from a graph", prompt:"Find the slope of the line in simplest form.", graphic:knownGraph([1/4,-3/4],[[-5,-2],[3,0]]), steps:[slope("1/4","Count up and right from the left marked point to the right marked point. Simplify rise divided by run.")]},
+    {topic:"Slope from a graph", prompt:"Find the slope of this horizontal line.", graphic:knownGraph([0,-2],[[-3,-2],[3,-2]]), steps:[slope("0","On a horizontal line, the two y-coordinates are equal. What is the change in y?")]},
+    {topic:"Graph a vertical line", prompt:"Graph x = 4.", grid, steps:[graph(["x",4],"Every point must have x = 4. Choose two different y-values.")]},
+    {topic:"Graph a horizontal line", prompt:"Graph y = −3.", grid, steps:[graph([0,-3],"Every point must have y = −3. Choose two different x-values.")]},
+    {topic:"Graph and find the x-intercept", prompt:"Graph y = 2x − 6. Then identify the x-intercept.", grid, steps:[graph([2,-6],plotHint),intercept("3")]},
+    {topic:"Graph and find the x-intercept", prompt:"Graph y = x + 4. Then identify the x-intercept.", grid, steps:[graph([1,4],plotHint),intercept("-4")]},
+    {topic:"Solve for y", prompt:"Rewrite 4y = −8x + 3 so y is alone.", steps:[equation("y=-2x+3/4",simplifyHint)]},
+    {topic:"Match an equation to its graph", prompt:"Match y = ½x − 3 to its graph. Then identify m and b.", steps:choose([[1/2,3],[1/2,-3],[-1/2,-3]],1,"1/2","-3")},
+    {topic:"Match an equation to its graph", prompt:"Match y = −2x + 2 to its graph. Then identify m and b.", steps:choose([[-2,2],[2,2],[-2,-2]],0,"-2","2")},
+    {topic:"Slope from a graph", prompt:"Find the slope of the vertical line. Write undefined if the slope does not exist.", graphic:knownGraph(["x",-3],[[-3,-4],[-3,3]]), steps:[slope("undefined","The x-coordinates are the same. The change in x would go in the denominator.")]}
+  ],
+  2: [
+    {topic:"Graph a cost model", prompt:"A robotics club charges $32 to join and $8 per workshop. The total cost y for x workshops is y = 8x + 32. Graph the model. With $63, what is the maximum number of whole workshops you can attend?", grid:{x:[0,8],y:[0,96],ys:8,xLabel:"Workshops",yLabel:"Cost ($)"}, steps:[graph([8,32],"Start with the cost at zero workshops. Each workshop adds $8."),[field("Maximum whole workshops","3","Subtract the joining fee from the budget, divide by 8, and round down to a whole workshop.")]]},
+    {topic:"Graph standard form", prompt:"Graph 2x + y = 4.", grid, steps:[graph([-2,4],standardHint)]},
+    {topic:"Graph standard form", prompt:"Graph 3x − 2y = 6.", grid, steps:[graph([3/2,-3],standardHint)]},
+    {topic:"Write an equation from a graph", prompt:"Write the slope-intercept equation of the line through the marked points.", graphic:knownGraph([-2,1],[[-2,5],[2,-3]]), steps:[equation("y=-2x+1","Use the two marked points for the slope. Then read where the line crosses the y-axis.")]},
+    {topic:"Write an equation from a graph", prompt:"Write the slope-intercept equation of the line shown.", graphic:knownGraph([1,-2],[[-2,-4],[0,-2]]), steps:[equation("y=x-2","The marked point on the y-axis gives b. Find the rise and run between the two points.")]},
+    {topic:"Write an equation from a table", prompt:"Write a slope-intercept equation that fits all the values in the table.", table:[[-4,-1],[0,1],[4,3],[8,5]], steps:[equation("y=1/2x+1","Compare the changes in x and y between rows. Use the row with x = 0 to find b.")]},
+    {topic:"Write the equation of a horizontal line", prompt:"Write the equation of the line through (−3, 4) and (5, 4).", steps:[equation("y=4","The two points have the same y-coordinate, so the slope is zero. What value stays constant?")]},
+    {topic:"Write an equation from two points", prompt:"Write the slope-intercept equation of the line through (−2, 1) and (2, 9).", steps:[equation("y=2x+5",equationHint)]},
+    {topic:"Write an equation from two points", prompt:"Write the slope-intercept equation of the line through (2, −1) and (4, −2).", steps:[equation("y=-1/2x",equationHint)]},
+    {topic:"Graph standard form", prompt:"Graph x + 2y = −4.", grid, steps:[graph([-1/2,-2],standardHint)]},
+    {topic:"Write an equation from a table", prompt:"Write a slope-intercept equation that fits this table. Find b by substituting one pair from the table.", table:[[-3,8],[-1,4],[1,0],[3,-4]], steps:[equation("y=-2x+2","First find the slope between rows. Since x = 0 is absent, substitute a row into y = mx + b.")]},
+    {topic:"Write an equation from two points", prompt:"Write the slope-intercept equation of the line through (−4, −4) and (2, −1).", steps:[equation("y=1/2x-2",equationHint)]}
+  ]
+};
+
+banks[1].push(
+  {topic:"Slope from two points", prompt:"Find the slope of the line through (−4, 8) and (2, −4).", steps:[slope("-2",pointsHint)]},
+  {topic:"Slope from a graph", prompt:"Find the slope of the line through the two marked points. Write the slope in simplest form.", graphic:knownGraph([3/4,1],[[-4,-2],[4,4]]), steps:[slope("3/4","Count the vertical and horizontal changes between the points. Divide the rise by the run, then simplify.")]},
+  {topic:"Read a proportional equation", prompt:"A train travels at a constant rate. The equation y = 54x gives its distance y in miles after x hours. Find the unit rate and the distance after 3.5 hours.", steps:[
+    [field("Unit rate (miles per hour)","54","In y = 54x, the coefficient of x tells how far the train goes each hour.")],
+    [field("Distance after 3.5 hours (miles)","189","Substitute 3.5 for x in y = 54x.")] ]},
+  {topic:"Compare proportional relationships", prompt:"Plan A costs $11 per month. Plan B costs $14 per month. How much more does Plan B cost after 8 months?", steps:[
+    [field("Difference in cost ($)","24","Find the difference in monthly costs, then multiply by 8.")] ]},
+  {topic:"Graph and find the x-intercept", prompt:"Graph y = −½x + 2. Then identify the x-intercept.", grid, steps:[graph([-1/2,2],plotHint),intercept("4")]},
+  {topic:"Solve for y", prompt:"Rewrite −3y = 6x − 4 so y is alone.", steps:[equation("y=-2x+4/3",simplifyHint)]},
+  {topic:"Match an equation to its graph", prompt:"Match y = (3/2)x − 3 to its graph. Then identify m and b.", steps:choose([[-3/2,-3],[3/2,3],[3/2,-3]],2,"3/2","-3")},
+  {topic:"Read slope and intercepts", prompt:"For y = −3x + 6, identify the slope and the y-intercept. Then find the x-intercept.", steps:[
+    [field("Slope m","-3","The slope is the coefficient of x. Include its sign."),field("y-intercept b","6","Substitute x = 0 to find the y-intercept.")],
+    intercept("2")] }
+);
+
+const pointSlopeAnswer = (answer, hint) => [field("Point-slope equation", answer, hint)];
+const pointSlopeHint = "Substitute the given coordinates and slope into y − y₁ = m(x − x₁). Watch for subtraction of a negative.";
+const convertHint = "Distribute the slope across both terms in parentheses, then isolate y.";
+banks[2].push(
+  {topic:"Find intercepts and graph standard form", prompt:"Find both intercepts of 3x + 2y = 12. Then use the intercepts to graph the line.", grid, steps:[
+    [field("x-intercept (x-value)","4","Set y = 0 and solve for x."),field("y-intercept (y-value)","6","Set x = 0 and solve for y.")],
+    graph([-3/2,6],"Plot your two intercepts. One lies on each axis.")]},
+  {topic:"Graph standard form", prompt:"Graph −2x + 3y = 6.", grid, steps:[graph([2/3,2],standardHint)]},
+  {topic:"Graph a decreasing model", prompt:"A candle starts at 18 inches and burns at a rate of 3 inches per hour. Graph h = 18 − 3t for 0 ≤ t ≤ 6. How tall is the candle after 2.5 hours?", grid:{x:[0,6],y:[0,18],ys:3,xLabel:"Time (hours)",yLabel:"Height (in.)"},steps:[
+    graph([-3,18],"Start at 18 inches when t = 0. The height drops 3 inches each hour."),
+    [field("Height after 2.5 hours (inches)","10.5","Substitute 2.5 for t in h = 18 − 3t.")] ]},
+  {topic:"Use point-slope form", prompt:"The slope is −3 and the line passes through (−2, 5). Write the equation in point-slope form, then in slope-intercept form.", steps:[
+    pointSlopeAnswer("y-5=-3(x+2)",pointSlopeHint),equation("y=-3x-1",convertHint)]},
+  {topic:"Use two points and convert forms", prompt:"Use (−3, 6) and (3, 2) to find the slope. Write the equation in point-slope form using the first point, then convert to slope-intercept form.", steps:[
+    slope("-2/3",pointsHint),pointSlopeAnswer("y-6=-2/3(x+3)",pointSlopeHint),equation("y=-2/3x+4",convertHint)]},
+  {topic:"Write an equation from a table", prompt:"Write the slope-intercept equation that fits this table.", table:[[-3,5],[0,4],[3,3],[6,2]], steps:[
+    equation("y=-1/3x+4","For each change of 3 in x, y changes by −1. Use the row with x = 0 for b.")]},
+  {topic:"Write an equation from a graph", prompt:"Find the slope and y-intercept from the graph. Then write the equation in slope-intercept form.", graphic:knownGraph([-1/2,3],[[-4,5],[4,1]]), steps:[
+    [field("Slope m","-1/2","Use the change in y divided by the change in x between the marked points."),
+     field("y-intercept b","3","Read the y-value where the graph crosses the y-axis.")],
+    equation("y=-1/2x+3","Substitute your slope and y-intercept into y = mx + b.")]},
+  {topic:"Use point-slope form with a fraction", prompt:"The slope is 2/3 and the line passes through (3, −1). Write the equation in point-slope form, then in slope-intercept form.", steps:[
+    pointSlopeAnswer("y+1=(2/3)(x-3)",pointSlopeHint),equation("y=2/3x-3",convertHint)]}
+);
+
+function norm(value) {
+  return String(value).toLowerCase().replace(/\s+/g, "").replace(/[−–]/g, "-")
+    .replace(/[⁄÷]/g, "/").replace(/[×·]/g, "*");
+}
+
+const unsignedNumber = "(?:\\d+(?:\\.\\d*)?|\\.\\d+)";
+const scalar = `[+-]?${unsignedNumber}(?:/[+-]?${unsignedNumber})?`;
+const numericPattern = new RegExp(`^${scalar}$`);
+const coefficient = `([+-]?(?:\\(${scalar}\\)|${scalar})|[+-]?)`;
+const xTerm = `${coefficient}\\*?x`;
+const constant = `([+-]${unsignedNumber}(?:/[+-]?${unsignedNumber})?)`;
+const slopeFirst = new RegExp(`^${xTerm}${constant}?$`);
+const constantFirst = new RegExp(`^(${scalar})${xTerm}$`);
+const pointSlope = new RegExp(
+  `^y([+-](?:\\(${scalar}\\)|${scalar}))?=${coefficient}\\*?\\(x([+-](?:\\(${scalar}\\)|${scalar}))?\\)$`
+);
+
+function numeric(value) {
+  if (!value) return NaN;
+  value = value.replace(/^\((.*)\)$/, "$1").replace(/^([+-])\((.*)\)$/, "$1$2")
+    .replace(/^\+\+|^--/, "+").replace(/^\+-|^-\+/, "-");
+  if (!numericPattern.test(value)) return NaN;
+  const [numerator, denominator = "1"] = value.split("/");
+  return Number(numerator) / Number(denominator);
+}
+
+function slopeValue(value) {
+  return value === "-" ? -1 : value === "" || value === "+" ? 1 : numeric(value);
+}
+
+function equationParts(equation) {
+  if (!equation.startsWith("y=")) return null;
+  const rhs = equation.slice(2);
+  const standard = rhs.match(slopeFirst);
+  if (standard) return [slopeValue(standard[1]), standard[2] ? numeric(standard[2]) : 0];
+  const reversed = rhs.match(constantFirst);
+  if (reversed && /^[+-]/.test(reversed[2])) return [slopeValue(reversed[2]), numeric(reversed[1])];
+  return [0, numeric(rhs)];
+}
+
+function pointSlopeParts(equation) {
+  const match = equation.match(pointSlope);
+  return match ? [slopeValue(match[2]), numeric(match[1] || "0"), numeric(match[3] || "0")] : null;
+}
+
+function equalNumbers(a, b) {
+  return Number.isFinite(a) && Number.isFinite(b)
+    && Math.abs(a - b) <= Number.EPSILON * 4 * Math.max(1, Math.abs(a), Math.abs(b));
+}
+
+function checkMatch(userVal, expected) {
+  const entered = norm(userVal);
+  if (!entered) return false;
+  return [expected].flat().some(answer => {
+    const key = norm(answer);
+    if (entered === key) return true;
+    if (key.startsWith("y")) {
+      const parse = pointSlopeParts(key) ? pointSlopeParts : equationParts;
+      const target = parse(key);
+      const actual = parse(entered);
+      return target && actual && actual.every((part, i) => equalNumbers(part, target[i]));
+    }
+    return equalNumbers(numeric(entered.replace(/^\$/, "")), numeric(key.replace(/^\$/, "")));
+  });
+}
+
+
+const questions = banks[day];
+const get = id => document.getElementById(id);
+const svgScale = {left:38, top:19, width:252, height:198};
+const range = (min,max,step) => Array.from({length: Math.floor((max-min)/step)+1}, (_,i)=>min+i*step);
+const graphSize = (g) => {
+  const width=svgScale.width;
+  const height=g.ys ? svgScale.height : width;
+  const {left,top}=svgScale;
+  return {left,top,width,height,right:left+width,bottom:top+height,
+    x:v=>left+(v-g.x[0])*width/(g.x[1]-g.x[0]),
+    y:v=>top+height-(v-g.y[0])*height/(g.y[1]-g.y[0])};
+};
+function lineEdges(g, line) {
+  const [m,b]=line;
+  const [xmin,xmax]=g.x;
+  const [ymin,ymax]=g.y;
+  if (m==="x") return [[b,ymin],[b,ymax]];
+  if (m===0) return [[xmin,b],[xmax,b]];
+  const x1=Math.max(xmin,Math.min((ymin-b)/m,(ymax-b)/m));
+  const x2=Math.min(xmax,Math.max((ymin-b)/m,(ymax-b)/m));
+  return [[x1,m*x1+b],[x2,m*x2+b]];
+}
+const minus = n => String(n).replace("-", "−");
+function gridSvg(g, interactive=false) {
+  const s=graphSize(g), xAxis=s.y(0), yAxis=s.x(0);
+  const xvals=range(...g.x,1), yvals=range(...g.y,g.ys || 1);
+  const maxW=s.right+15, maxH=s.bottom+34;
+  const alt=g.points?.length
+    ? "Graph with marked points "+g.points.map(p=>`(${p.join(", ")})`).join(" and ")
+    : g.line && g.line[0]!=="x"
+      ? `Graph. Crosses the y-axis at ${g.line[1]} and ${g.line[0] < 0 ? "falls" : "rises"} from left to right.`
+      : "Coordinate grid";
+  const axis=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+  const label=(x,y,t,anchor="middle")=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+  const coordsX=xvals.filter(v=>g.ys || v%2===0);
+  const coordsY=yvals.filter((v,i)=>v!==0 && i%2===0);
+  const path=g.line ? lineEdges(g,g.line) : null;
+  const line=path ? `<g stroke="#206987" stroke-width="2.5"><line x1="${s.x(path[0][0])}" y1="${s.y(path[0][1])}" x2="${s.x(path[1][0])}" y2="${s.y(path[1][1])}" /></g>` : "";
+  const dots=(g.points||[]).map(([x,y])=>{
+    const anchor=x>g.x[1]-2 ? "end" : "start";
+    const dx=anchor==="end" ? -5 : 5;
+    const ly=y>g.y[1]-1 ? s.y(y)+14 : s.y(y)-6;
+    return `<circle cx="${s.x(x)}" cy="${s.y(y)}" r="3.7" fill="#154d68"/><text x="${s.x(x)+dx}" y="${ly}" text-anchor="${anchor}" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">(${minus(x)}, ${minus(y)})</text>`;
+  }).join("");
+  return `<svg class="${interactive ? "interactive " : ""}${g.ys ? "cost-grid" : ""}" viewBox="0 0 ${maxW} ${maxH}" role="img" aria-label="${alt}">
+    <rect x="${s.left}" y="${s.top}" width="${s.width}" height="${s.height}" fill="#fff"/>
+    <g stroke="#c0ccd3" stroke-width=".7">${xvals.map(x=>axis(s.x(x),s.top,s.x(x),s.bottom)).join("")}${yvals.map(y=>axis(s.left,s.y(y),s.right,s.y(y))).join("")}</g>
+    <g stroke="#344c5a" stroke-width="1.5">${axis(s.left,xAxis,s.right,xAxis)}${axis(yAxis,s.top,yAxis,s.bottom)}</g>
+    <g font-size="10" fill="#162532" paint-order="stroke" stroke="#fff" stroke-width="2.8">
+    ${coordsX.map(x=>label(s.x(x),xAxis+14,minus(x))).join("")}
+    ${coordsY.map(y=>label(yAxis-6,s.y(y)+3,minus(y),"end")).join("")}
+    ${label(s.right-4,g.xLabel ? s.bottom+28 : xAxis-4,g.xLabel||"x","end")}
+    ${label(yAxis+7,s.top-4,g.yLabel||"y","start")}
+    </g>
+    ${line}<g font-size="10.6" font-weight="600" fill="#154d68">${dots}</g>
+    <g data-student-plot></g>
+  </svg>`;
+}
+function tableHtml(rows) {
+  return `<table aria-label="Values of x and y"><thead><tr><th scope="col">x</th><th scope="col">y</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${minus(row[0])}</td><td>${minus(row[1])}</td></tr>`).join("")}</tbody></table>`;
+}
+const letters = ["A","B","C"];
+function choicesHtml(step, interactive) {
+  return `<div class="choices">${step.options.map((option,i)=>`<label class="choice">${interactive ? `<input type="radio" name="choice" aria-label="Graph ${letters[i]}" value="${i}">` : ""}<span>${letters[i]}</span>${gridSvg(option)}</label>`).join("")}</div>`;
+}
+function printReview() {
+  document.body.classList.add("print-mode");
+  const pageSizes=day===1 ? [3,3,3,3,4,4] : [3,3,4,4,3,3];
+  let cursor=0;
+  const pages=pageSizes.map(size=>{
+    const start=cursor;
+    cursor+=size;
+    return {start, group:questions.slice(start,cursor)};
+  });
+  get("print-sheet").innerHTML=pages.map(({start,group},p)=>`<section class="print-page">
+    <div class="paper-head"><p class="subtitle">GRADE 8 MATH</p><h1>Chapter 4 Review | Day ${day}</h1>
+    ${p===0 ? '<div class="paper-fields">Name ________________________________ &nbsp;&nbsp; Period __________ &nbsp;&nbsp; Date __________</div>' : ""}
+    </div>
+    ${group.map((q,j)=>{
+      const match=q.steps.find(s=>s.type==="match");
+      const fields=q.steps.filter(Array.isArray).flat();
+      const graphImage=q.graphic ? gridSvg(q.graphic) : q.grid ? gridSvg(q.grid) : "";
+      return `<article class="paper-question"><h2>${start+j+1}. ${q.prompt}</h2>
+        ${match ? choicesHtml(match,false) : ""}
+        <div class="body-row">${graphImage || (q.table ? tableHtml(q.table) : "")}
+          <div class="paper-answer">
+          ${match ? '<p>Graph choice <span class="blank"></span></p>' : ""}
+          ${fields.map(f=>`<p>${f.label} <span class="blank"></span></p>`).join("")}
+          ${fields.length && !match ? '<div class="work"></div><div class="work"></div>' : ""}
+          </div>
+        </div>
+      </article>`;
+    }).join("")}
+    <div class="paper-footer">Day ${day} &nbsp; / &nbsp; Page ${p+1} of ${pages.length}</div>
+  </section>`).join("");
+}
+const state={q:0,step:0,checks:questions.map(()=>0),name:"",period:"",start:0};
+function makePlot(container,g,step) {
+  container.innerHTML=`<h3>Graph the line</h3><p>Click two points on the grid, or enter their coordinates below.</p>
+    ${gridSvg(g,true)}<div class="coords">${["x₁","y₁","x₂","y₂"].map(label=>`<label>${label}<input inputmode="numeric" aria-label="${label}" autocomplete="off"></label>`).join("")}</div>
+    <p class="status" data-plot-status role="status"></p><div class="plot-buttons"><button type="submit">Check graph</button><button class="secondary" type="button">Clear points</button></div>`;
+  const svg=container.querySelector("svg");
+  const coords=[...container.querySelectorAll("input")];
+  const status=container.querySelector("[data-plot-status]");
+  const s=graphSize(g);
+  const inside=([x,y])=> x>=g.x[0] && x<=g.x[1] && y>=g.y[0] && y<=g.y[1];
+  const read=()=>[0,2].map(i=>coords.slice(i,i+2).map(input=>numeric(norm(input.value))));
+  function setPoint(index,p) {
+    coords[index*2].value=p[0];
+    coords[index*2+1].value=p[1];
+  }
+  function draw() {
+    const ps=read().filter(inside);
+    svg.querySelector("[data-student-plot]").innerHTML=
+      (ps.length===2 ? `<line stroke="#95501a" stroke-width="2.8" x1="${s.x(ps[0][0])}" y1="${s.y(ps[0][1])}" x2="${s.x(ps[1][0])}" y2="${s.y(ps[1][1])}" />` : "")
+      +ps.map(([x,y])=>`<circle cx="${s.x(x)}" cy="${s.y(y)}" r="4.1" fill="#95501a"/>`).join("");
+    status.textContent=ps.length ? `Plotted ${ps.map(p=>`(${p[0]}, ${p[1]})`).join(" and ")}` : "";
+  }
+  coords.forEach(input=>input.addEventListener("input",draw));
+  container.querySelector("button[type=button]").addEventListener("click",()=>{
+    coords.forEach(input=>input.value=""); draw(); container.querySelector(".feedback").textContent="";
+  });
+  svg.addEventListener("click",event=>{
+    if (container.inert) return;
+    const point=svg.createSVGPoint(); point.x=event.clientX; point.y=event.clientY;
+    const pos=point.matrixTransform(svg.getScreenCTM().inverse());
+    if (pos.x<s.left-2 || pos.x>s.right+2 || pos.y<s.top-2 || pos.y>s.bottom+2) return;
+    const x=g.x[0]+Math.round((pos.x-s.left)/s.width*(g.x[1]-g.x[0]));
+    const tick=g.ys||1;
+    const y=g.y[0]+tick*Math.round((s.bottom-pos.y)/s.height*(g.y[1]-g.y[0])/tick);
+    const ps=read();
+    if (inside(ps[1])) {setPoint(0,[x,y]); coords[2].value=""; coords[3].value="";}
+    else setPoint(inside(ps[0])?1:0,[x,y]);
+    draw();
+  });
+  return ()=>{
+    const ps=read();
+    if (!ps.every(inside)) return "Enter two points inside the grid.";
+    const [[x1,y1],[x2,y2]]=ps;
+    if (x1===x2 && y1===y2) return "Use two different points.";
+    const [m,b]=step.line;
+    const correct=([x,y])=>m==="x" ? equalNumbers(x,b) : equalNumbers(y,m*x+b);
+    if (!ps.every(correct)) return step.hint;
+    const correctLine=lineEdges(g,step.line);
+    const plottedLine=svg.querySelector("[data-student-plot] line");
+    for (const [i,[x,y]] of correctLine.entries()) {
+      plottedLine.setAttribute("x"+(i+1),s.x(x));
+      plottedLine.setAttribute("y"+(i+1),s.y(y));
+    }
+    return "";
+  };
+}
+function renderStep(focus=true) {
+  const q=questions[state.q], current=q.steps[state.step];
+  const form=document.createElement("form");
+  form.className="step";
+  let error;
+  if (current.type==="plot") {
+    error=makePlot(form,q.grid,current);
+  } else if (current.type==="match") {
+    form.innerHTML=`<h3>Choose the matching graph</h3>${choicesHtml(current,true)}<button type="submit">Check graph choice</button>`;
+    error=()=>{
+      const selected=form.querySelector("input:checked");
+      return !selected ? "Choose one of the graphs." : Number(selected.value)===current.answer ? "" : current.hint;
+    };
+  } else {
+    form.innerHTML=current.map(f=>`<label>${f.label}<input maxlength="120" autocomplete="off" spellcheck="false"></label>`).join("")+'<button type="submit">Check answer</button>';
+    error=()=>{
+      const values=[...form.querySelectorAll("input")].map(i=>i.value);
+      const problem=current.findIndex((f,i)=>!checkMatch(values[i],f.answer));
+      return problem===-1 ? "" : current[problem].hint;
+    };
+  }
+  const feedback=document.createElement("p");
+  feedback.className="feedback status";
+  form.append(feedback);
+  get("steps").append(form);
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    if (form.querySelector("button[type=submit]").disabled) return;
+    state.checks[state.q]++;
+    const hint=error();
+    feedback.className=`feedback status ${hint?"hint":"success"}`;
+    feedback.textContent=hint ? "Hint: "+hint : "Correct.";
+    get("announcement").textContent=feedback.textContent;
+    if (hint) return;
+    form.querySelectorAll("button,input").forEach(el=>el.disabled=true);
+    state.step++;
+    if (state.step < q.steps.length) renderStep();
+    else {
+      get("next").hidden=false;
+      get("next").textContent=state.q===questions.length-1 ? "View completion report" : "Next question";
+      get("next").focus();
+    }
+  });
+  if (focus) form.querySelector("input").focus();
+}
+function renderQuestion() {
+  const q=questions[state.q];
+  get("counter").textContent=`Question ${state.q+1} of ${questions.length}`;
+  get("progress").value=state.q;
+  get("topic").textContent=q.topic;
+  get("prompt").textContent=q.prompt;
+  get("question-visual").innerHTML=q.graphic ? gridSvg(q.graphic) : q.table ? tableHtml(q.table) : "";
+  get("steps").replaceChildren();
+  get("next").hidden=true;
+  renderStep(false);
+  get("prompt").focus();
+}
+function finishReview() {
+  get("quiz").hidden=true;
+  get("report").hidden=false;
+  get("progress").value=questions.length;
+  get("counter").textContent=`${questions.length} of ${questions.length} completed`;
+  const total=state.checks.reduce((sum,num)=>sum+num,0);
+  const minutes=Math.max(1,Math.round((Date.now()-state.start)/60000));
+  const summary=`${state.name} | Period ${state.period} | ${minutes} min | ${total} checks`;
+  get("summary").textContent=summary;
+  get("report-rows").innerHTML=questions.map((q,i)=>`<tr><td>${i+1}</td><td>${q.topic}</td><td>${state.checks[i]}</td></tr>`).join("");
+  get("download").addEventListener("click",()=>{
+    const rows=questions.map((q,i)=>`${i+1}. ${q.topic} | ${state.checks[i]} checks`);
+    const url=URL.createObjectURL(new Blob([`Chapter 4 Review | Day ${day}\n${summary}\n\n${rows.join("\n")}\n`],{type:"text/plain"}));
+    const a=document.createElement("a"); a.href=url; a.download=`Chapter-4-Day-${day}-Completion.txt`; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },{once:false});
+  get("report-title").focus();
+}
+get("progress").max=questions.length;
+get("counter").textContent=`${questions.length} questions`;
+get("start").addEventListener("submit",event=>{
+  event.preventDefault();
+  state.name=get("student-name").value.trim();
+  state.period=get("student-period").value.trim();
+  if (!state.name || !state.period) return;
+  state.start=Date.now();
+  get("start").hidden=true;
+  get("quiz").hidden=false;
+  renderQuestion();
+});
+get("next").addEventListener("click",()=>{
+  if (get("next").hidden) return;
+  state.q++;
+  state.step=0;
+  if (state.q===questions.length) finishReview();
+  else renderQuestion();
+});
+if (new URLSearchParams(location.search).has("print")) printReview();
+
+</script>
+</body>
+</html>
